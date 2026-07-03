@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>OrthoNow Landing Page</title>
+    <style>
+      *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box
+      }
+      body{
+        font-family:Arial,sans-serif;
+        background:#f4f9ff;
+        color:#333
+      }
+      .container{
+        max-width:1150px;
+        margin:auto;
+        padding:20px
+      }
+      .navbar{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:18px 0
+      }
+      .logo{
+        font-size:30px;
+        font-weight:700;
+        color:#0a63d8
+      }
+      nav a{
+        text-decoration:none;
+        color:#444;
+        margin:0 10px
+      }
+      .hero{
+        background:linear-gradient(135deg,#eef6ff,#fff);
+        padding:50px 0
+      }
+      .grid{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:40px;
+        align-items:center
+      }
+      .badge{
+        display:inline-block;
+        background:#dbeafe;
+        color:#0a63d8;
+        padding:8px 14px;
+        border-radius:20px;
+        font-weight:bold
+      }
+      h1{
+        font-size:48px;
+        color:#163f72;
+        margin:20px 0
+      }
+      p{
+        line-height:1.6
+      }
+      .form{
+        background:#fff;
+        padding:25px;
+        border-radius:16px;
+        box-shadow:0 10px 25px rgba(0,0,0,.1)
+      }
+      label{
+        display:block;
+        margin:12px 0 6px
+      }
+      input,select{
+        width:100%;
+        padding:12px;
+        border:1px solid #ccc;
+        border-radius:8px
+      }
+      button{
+        width:100%;
+        padding:14px;
+        background:#0a63d8;
+        color:#fff;
+        border:none;
+        border-radius:8px;
+        margin-top:20px;
+        cursor:pointer
+      }
+      .cards{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:20px;margin:40px 0
+      }
+      .card{
+        background:#fff;
+        padding:20px;
+        text-align:center;
+        border-radius:12px;
+        box-shadow:0 6px 16px rgba(0,0,0,.08)
+      }
+      .features{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:20px;margin:40px 0
+      }
+      .feature{
+        background:#fff;
+        padding:20px;
+        border-radius:12px;
+        text-align:center
+      }
+      footer{
+        text-align:center;
+        padding:25px;
+        background:#163f72;
+        color:#fff;
+        margin-top:40px
+      }
+      @media(max-width:768px){
+        .grid,.cards,.features{
+          grid-template-columns:1fr
+        }
+        nav{
+          display:none
+        }
+        h1{
+          font-size:34px
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container navbar">
+      <div class="logo">OrthoNow</div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#why">Why Us</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <section class="hero">
+      <div class="container grid">
+        <div>
+          <span class="badge">Expert Orthopaedic Care</span>
+          <h1>Move Better. Live Better.</h1>
+          <p>Book a consultation with experienced orthopaedic specialists.</p>
+          <ul>
+            <li>Same-day Appointments</li>
+            <li>15+ Specialists</li>
+            <li>9 Clinics</li>
+          </ul>
+        </div>
+        <div class="form">
+          <form id="consultationForm">
+            <h2>Book Consultation</h2>
+            <label>Name</label>
+            <input id="name">
+            <label>Phone</label>
+            <input id="phone">
+            <label>Clinic</label>
+            <select id="clinic">
+              <option value="">Select</option>
+              <option>Bengaluru</option>
+              <option>Hyderabad</option>
+              <option>Chennai</option>
+            </select>
+            <button id="submitBtn">Book Now</button>
+          </form>
+          <div id="thankYou" style="display:none">
+            <h2>Thank You!</h2>
+            <p>We'll contact you shortly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <div class="cards">
+        <div class="card">
+          <h3>4.8</h3>
+          <p>Rating</p>
+        </div>
+        <div class="card">
+          <h3>15+</h3>
+          <p>Doctors</p>
+        </div>
+        <div class="card">
+          <h3>9</h3>
+          <p>Clinics</p>
+        </div><div class="card">
+          <h3>50K+</h3>
+          <p>Patients</p>
+        </div>
+      </div>
+      <h2 id="why">Why Choose Us</h2>
+      <div class="features">
+        <div class="feature">Expert Doctors</div>
+        <div class="feature">Advanced Care</div>
+        <div class="feature">Fast Booking</div>
+      </div>
+      <h2 id="faq">FAQ</h2>
+      <details>
+        <summary>Can I book online?</summary>
+        <p>Yes.</p>
+      </details>
+    </div>
+    <footer>©2026 OrthoNow</footer>
+    <script>
+      window.dataLayer=window.dataLayer||[];
+      document.getElementById('consultationForm').addEventListener('submit',e=>{
+        e.preventDefault();
+        let n=name.value.trim(),p=phone.value.trim(),c=clinic.value;
+        if(n.length<3)
+        return alert('Enter valid name');
+        if(!/^[6-9]\d{9}$/.test(p))
+        return alert('Enter valid phone');
+        if(!c)
+        return alert('Select clinic');
+        submitBtn.disabled=true;
+        submitBtn.textContent='Submitting...';
+        setTimeout(()=>{
+          window.dataLayer.push({
+            event:'consultation_form_submitted',patient_name:n,phone_number:p,clinic_preference:c});
+            consultationForm.style.display='none';
+            thankYou.style.display='block';
+            console.log(window.dataLayer)},1000)});
+          </script>
+        </body>
+        </html>
